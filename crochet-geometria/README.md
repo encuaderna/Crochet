@@ -84,7 +84,7 @@ La lista completa está en la lección 9 de la app.
 
 ## Licencia
 
-MIT. Ver `LICENSE`.
+[Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es). Ver `LICENSE` en la carpeta principal del repositorio.
 
 ---
 
