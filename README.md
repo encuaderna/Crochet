@@ -2,6 +2,12 @@
 
 Apps gratuitas para aprender y practicar crochet.
 
+## Apps
+
+| App | Para qué sirve | Abrir |
+|---|---|---|
+| [Crochet y Geometría](crochet-geometria/) | Simula cómo cambia la forma de un tejido al aumentar o disminuir puntos y explica la matemática (π, curvatura, plano hiperbólico). Incluye un diseñador de arrecifes de crochet, lecciones y opciones de accesibilidad. En español, inglés y portugués. | [encuaderna.github.io/Crochet/crochet-geometria](https://encuaderna.github.io/Crochet/crochet-geometria/) |
+
 ## Antes de usar estas apps
 
 **No escribas datos personales.** Estas apps están pensadas para funcionar sin pedirte tu nombre, correo, teléfono, RUT, dirección ni contraseñas. Si alguna te los pide, no los entregues.

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crochet y Geometría</title>
+  <meta name="description" content="App educativa para aprender crochet y geometría: simula cómo cambian las formas al aumentar o disminuir puntos y explica la curvatura.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231d5560' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23a0472a' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="6" class="logo-in"/></svg>
+      <div>
+        <p class="app-title" data-i18n="appTitle">Crochet y Geometría</p>
+        <p class="tagline" data-i18n="tagline"></p>
+      </div>
+    </div>
+    <div class="top-controls">
+      <label class="inline">
+        <span data-i18n="language">Idioma</span>
+        <select id="lang">
+          <option value="es">Español (Latinoamérica)</option>
+          <option value="en">English</option>
+          <option value="pt">Português (Brasil)</option>
+        </select>
+      </label>
+      <label class="inline">
+        <span data-i18n="theme">Tema</span>
+        <select id="theme">
+          <option value="system" data-i18n="themeSystem">Como el sistema</option>
+          <option value="light" data-i18n="themeLight">Claro</option>
+          <option value="dark" data-i18n="themeDark">Oscuro</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button type="button" data-section="home" data-i18n="nav.home">Inicio</button>
+    <button type="button" data-section="sim" data-i18n="nav.sim">Simulador</button>
+    <button type="button" data-section="reef" data-i18n="nav.reef">Arrecife</button>
+    <button type="button" data-section="learn" data-i18n="nav.learn">Aprender</button>
+    <button type="button" data-section="projects" data-i18n="nav.projects">Mis proyectos</button>
+    <button type="button" data-section="access" data-i18n="nav.access">Accesibilidad</button>
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+    <!-- INICIO -->
+    <section id="sec-home" class="section" aria-labelledby="h-home">
+      <h1 id="h-home" data-i18n="homeTitle"></h1>
+      <p class="lead" data-i18n="homeIntro"></p>
+      <h2 data-i18n="homeHowTitle"></h2>
+      <ol id="homeHow" class="steps"></ol>
+      <div class="actions">
+        <button type="button" class="btn primary" data-goto="sim" data-i18n="homeStart"></button>
+        <button type="button" class="btn" data-goto="reef" data-i18n="homeReef"></button>
+        <button type="button" class="btn" data-goto="learn" data-i18n="homeLearn"></button>
+        <button type="button" class="btn" data-goto="access" data-i18n="homeAccess"></button>
+      </div>
+      <div class="card note">
+        <h2 data-i18n="homeNoteTitle"></h2>
+        <p data-i18n="homeNote"></p>
+      </div>
+      <div class="card">
+        <h2 data-i18n="homeExtrasTitle"></h2>
+        <ul id="homeExtras"></ul>
+      </div>
+    </section>
+
+    <!-- SIMULADOR -->
+    <section id="sec-sim" class="section" aria-labelledby="h-sim" hidden>
+      <h1 id="h-sim" data-i18n="simTitle"></h1>
+
+      <div class="card note" id="pieceBanner" hidden>
+        <p id="pieceBannerText" class="key"></p>
+        <div class="actions">
+          <button type="button" class="btn primary" id="pieceSave" data-i18n="reef.saveToReef"></button>
+          <button type="button" class="btn" id="pieceBack" data-i18n="reef.backToReef"></button>
+          <button type="button" class="btn" id="pieceStop" data-i18n="reef.stopEditing"></button>
+        </div>
+      </div>
+
+      <div class="focus-steps card" id="focusSteps" hidden>
+        <h2 data-i18n="focusNext"></h2>
+        <ol id="focusList" class="steps"></ol>
+      </div>
+
+      <div class="sim-grid">
+        <div class="sim-controls">
+
+          <fieldset class="card">
+            <legend data-i18n="materials"></legend>
+            <label><span data-i18n="stitch"></span>
+              <select id="stitch"><option value="sc"></option><option value="hdc"></option><option value="dc"></option></select>
+            </label>
+            <label><span data-i18n="yarn"></span>
+              <select id="yarn"><option value="fine"></option><option value="medium"></option><option value="bulky"></option></select>
+            </label>
+            <label><span data-i18n="fiber"></span>
+              <select id="fiber"><option value="cotton"></option><option value="acrylic"></option><option value="wool"></option><option value="stretch"></option></select>
+            </label>
+            <label><span data-i18n="tension"></span>
+              <select id="tension"><option value="loose"></option><option value="medium"></option><option value="tight"></option></select>
+            </label>
+            <div class="stepper-row">
+              <span id="startLbl" data-i18n="start"></span>
+              <div class="stepper" role="group" aria-labelledby="startLbl">
+                <button type="button" class="btn sq" id="startMinus" aria-describedby="startLbl">−</button>
+                <input id="start" type="number" min="1" max="48" inputmode="numeric" aria-labelledby="startLbl">
+                <button type="button" class="btn sq" id="startPlus" aria-describedby="startLbl">+</button>
+              </div>
+            </div>
+            <details class="sub">
+              <summary data-i18n="gaugeTitle"></summary>
+              <p class="help" data-i18n="gaugeHelp"></p>
+              <label><span data-i18n="gaugeSts"></span><input id="gSts" type="number" min="1" step="0.5" inputmode="decimal"></label>
+              <label><span data-i18n="gaugeRows"></span><input id="gRows" type="number" min="1" step="0.5" inputmode="decimal"></label>
+              <div class="actions">
+                <button type="button" class="btn" id="gApply" data-i18n="gaugeApply"></button>
+                <button type="button" class="btn" id="gClear" data-i18n="gaugeClear"></button>
+              </div>
+              <p id="gOut" class="help"></p>
+            </details>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend data-i18n="shapeTitle"></legend>
+            <p class="help" data-i18n="shapeHelp"></p>
+            <label><span data-i18n="roundsCount"></span><input id="nRounds" type="number" min="3" max="60" value="12" inputmode="numeric"></label>
+            <div class="preset-grid">
+              <button type="button" class="btn" data-preset="disc" data-i18n="presets.disc"></button>
+              <button type="button" class="btn" data-preset="sphere" data-i18n="presets.sphere"></button>
+              <button type="button" class="btn" data-preset="cone" data-i18n="presets.cone"></button>
+              <button type="button" class="btn" data-preset="cylinder" data-i18n="presets.cylinder"></button>
+              <button type="button" class="btn" data-preset="hyperbolic" data-i18n="presets.hyperbolic"></button>
+            </div>
+            <details class="sub">
+              <summary data-i18n="ruleTitle"></summary>
+              <div class="radio-row" role="radiogroup">
+                <label class="check"><input type="radio" name="rule" value="same" checked> <span data-i18n="ruleSame"></span></label>
+                <label class="check"><input type="radio" name="rule" value="proportional"> <span data-i18n="ruleProp"></span></label>
+              </div>
+              <label><span data-i18n="ruleValue"></span><input id="ruleVal" type="number" value="6" min="-48" max="200" inputmode="numeric"></label>
+              <button type="button" class="btn" id="ruleApply" data-i18n="ruleApply"></button>
+            </details>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend data-i18n="roundsTitle"></legend>
+            <p class="help" data-i18n="roundsHelp"></p>
+            <ol id="roundsList" class="rounds"></ol>
+            <div class="actions">
+              <button type="button" class="btn" id="addRound" data-i18n="addRound"></button>
+              <button type="button" class="btn" id="removeRound" data-i18n="removeRound"></button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="sim-view">
+          <section class="card" aria-labelledby="h-fig">
+            <h2 id="h-fig" data-i18n="viewTitle"></h2>
+            <div class="viewtabs" role="group" aria-labelledby="h-fig">
+              <button type="button" class="btn" data-view="v3d" data-i18n="views.v3d"></button>
+              <button type="button" class="btn" data-view="profile" data-i18n="views.profile"></button>
+              <button type="button" class="btn" data-view="diagram" data-i18n="views.diagram"></button>
+            </div>
+            <canvas id="fig" role="img" aria-describedby="figDesc"></canvas>
+            <p id="figDesc" class="help"></p>
+            <div id="rotControls" class="rot">
+              <label><span data-i18n="rotH"></span><input id="rotH" type="range" min="0" max="360" step="15" value="30"></label>
+              <label><span data-i18n="rotV"></span><input id="rotV" type="range" min="-90" max="90" step="15" value="60"></label>
+              <button type="button" class="btn" id="resetView" data-i18n="resetView"></button>
+            </div>
+            <div id="legend" class="legend" aria-label="Leyenda"></div>
+            <p class="help small" id="ruffleNote" data-i18n="ruffleNote"></p>
+          </section>
+
+          <section class="card explain" aria-labelledby="h-ex">
+            <h2 id="h-ex" data-i18n="explainTitle"></h2>
+            <div id="explain" aria-live="polite"></div>
+          </section>
+
+          <details class="card" id="tableWrap" open>
+            <summary><h2 class="inline-h" data-i18n="tableTitle"></h2></summary>
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="h-table">
+              <table id="roundsTable"><caption id="h-table" class="sr-only" data-i18n="tableTitle"></caption><thead></thead><tbody></tbody></table>
+            </div>
+          </details>
+
+          <details class="card" id="patternWrap">
+            <summary><h2 class="inline-h" data-i18n="patternTitle"></h2></summary>
+            <pre id="pattern" tabindex="0"></pre>
+          </details>
+
+          <section class="card" aria-labelledby="h-save">
+            <h2 id="h-save" data-i18n="saveTitle"></h2>
+            <label><span data-i18n="projectName"></span><input id="projName" type="text" maxlength="80" autocomplete="off"></label>
+            <div class="actions wrap">
+              <button type="button" class="btn primary" id="saveBtn" data-i18n="saveBrowser"></button>
+              <button type="button" class="btn" id="expTxt" data-i18n="exportTxt"></button>
+              <button type="button" class="btn" id="expJson" data-i18n="exportJson"></button>
+              <button type="button" class="btn" id="expPng" data-i18n="exportPng"></button>
+              <button type="button" class="btn" id="expSvg" data-i18n="exportSvg"></button>
+              <button type="button" class="btn" id="printBtn" data-i18n="print"></button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ARRECIFE -->
+    <section id="sec-reef" class="section" aria-labelledby="h-reef" hidden>
+      <h1 id="h-reef" data-i18n="reef.title"></h1>
+      <p class="lead" data-i18n="reef.intro"></p>
+      <div class="viewtabs" role="group" aria-labelledby="h-reef">
+        <button type="button" class="btn" data-reeftab="design" data-i18n="reef.tabDesign"></button>
+        <button type="button" class="btn" data-reeftab="project" data-i18n="reef.tabProject"></button>
+        <button type="button" class="btn" data-reeftab="real" data-i18n="reef.tabReal"></button>
+      </div>
+
+      <div id="reef-design" class="reef-pane">
+        <div class="sim-grid">
+          <div>
+            <fieldset class="card">
+              <legend data-i18n="reef.addTitle"></legend>
+              <label><span data-i18n="reef.pieceType"></span><select id="reefType"></select></label>
+              <p id="reefTypeHelp" class="help"></p>
+              <button type="button" class="btn primary" id="reefAdd" data-i18n="reef.add"></button>
+            </fieldset>
+            <section class="card" aria-labelledby="h-pieces">
+              <h2 id="h-pieces" data-i18n="reef.piecesTitle"></h2>
+              <p class="help" id="reefEmpty" data-i18n="reef.empty"></p>
+              <ol id="reefList" class="reef-list"></ol>
+            </section>
+          </div>
+          <div>
+            <section class="card" aria-labelledby="h-reefview">
+              <h2 id="h-reefview" data-i18n="reef.viewTitle"></h2>
+              <canvas id="reefCanvas" role="img" aria-describedby="reefDesc"></canvas>
+              <p id="reefDesc" class="help"></p>
+            </section>
+            <section class="card" aria-labelledby="h-reefexp">
+              <h2 id="h-reefexp" data-i18n="reef.exportTitle"></h2>
+              <label><span data-i18n="reef.reefName"></span><input id="reefName" type="text" maxlength="80" autocomplete="off"></label>
+              <div class="actions wrap">
+                <button type="button" class="btn primary" id="reefTxt" data-i18n="reef.exportTxt"></button>
+                <button type="button" class="btn" id="reefJson" data-i18n="reef.exportJson"></button>
+                <button type="button" class="btn" id="reefPng" data-i18n="reef.exportPng"></button>
+                <button type="button" class="btn danger" id="reefClear" data-i18n="reef.clear"></button>
+              </div>
+              <label><span data-i18n="reef.importLabel"></span><input id="reefImport" type="file" accept=".json,application/json"></label>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div id="reef-project" class="reef-pane" hidden></div>
+      <div id="reef-real" class="reef-pane" hidden></div>
+    </section>
+
+    <!-- APRENDER -->
+    <section id="sec-learn" class="section" aria-labelledby="h-learn" hidden>
+      <h1 id="h-learn" data-i18n="learnTitle"></h1>
+      <p class="help" data-i18n="learnHelp"></p>
+      <div class="learn-grid">
+        <nav aria-labelledby="h-learn"><ol id="lessonNav" class="lesson-nav"></ol></nav>
+        <article id="lessonView" class="card lesson" tabindex="-1"></article>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="sec-projects" class="section" aria-labelledby="h-proj" hidden>
+      <h1 id="h-proj" data-i18n="projectsTitle"></h1>
+      <p class="help" data-i18n="projectsHelp"></p>
+      <ul id="projList" class="proj-list"></ul>
+      <div class="card">
+        <label><span data-i18n="importLabel"></span><input id="importFile" type="file" accept=".json,application/json"></label>
+      </div>
+    </section>
+
+    <!-- ACCESIBILIDAD -->
+    <section id="sec-access" class="section" aria-labelledby="h-acc" hidden>
+      <h1 id="h-acc" data-i18n="accessTitle"></h1>
+      <p class="help" data-i18n="accessHelp"></p>
+      <h2 data-i18n="profilesTitle"></h2>
+      <div class="profile-grid">
+        <div class="card profile"><h3 data-i18n="profiles.tea.name"></h3><p data-i18n="profiles.tea.desc"></p><button type="button" class="btn" data-profile="tea" data-i18n="applyProfile"></button></div>
+        <div class="card profile"><h3 data-i18n="profiles.tdah.name"></h3><p data-i18n="profiles.tdah.desc"></p><button type="button" class="btn" data-profile="tdah" data-i18n="applyProfile"></button></div>
+        <div class="card profile"><h3 data-i18n="profiles.vision.name"></h3><p data-i18n="profiles.vision.desc"></p><button type="button" class="btn" data-profile="vision" data-i18n="applyProfile"></button></div>
+        <div class="card profile"><h3 data-i18n="profiles.dyslexia.name"></h3><p data-i18n="profiles.dyslexia.desc"></p><button type="button" class="btn" data-profile="dyslexia" data-i18n="applyProfile"></button></div>
+      </div>
+      <fieldset class="card">
+        <legend data-i18n="settingsTitle"></legend>
+        <label><span data-i18n="setText"></span> <output id="setTextOut"></output><input id="setText" type="range" min="100" max="200" step="10"></label>
+        <label><span data-i18n="setSpacing"></span>
+          <select id="setSpacing">
+            <option value="normal" data-i18n="spacingNormal"></option>
+            <option value="wide" data-i18n="spacingWide"></option>
+            <option value="wider" data-i18n="spacingWider"></option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="setFont"> <span data-i18n="setFont"></span></label>
+        <label class="check"><input type="checkbox" id="setContrast"> <span data-i18n="setContrast"></span></label>
+        <label class="check"><input type="checkbox" id="setThick"> <span data-i18n="setThick"></span></label>
+        <label class="check"><input type="checkbox" id="setFocus"> <span data-i18n="setFocus"></span></label>
+        <label class="check"><input type="checkbox" id="setEssential"> <span data-i18n="setEssential"></span></label>
+        <label class="check"><input type="checkbox" id="setPredictable"> <span data-i18n="setPredictable"></span></label>
+        <button type="button" class="btn" id="resetSettings" data-i18n="resetSettings"></button>
+      </fieldset>
+      <p class="help" data-i18n="accessNote"></p>
+    </section>
+  </main>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <footer class="foot"><p data-i18n="footer"></p></footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/reef-i18n.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/reef.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
